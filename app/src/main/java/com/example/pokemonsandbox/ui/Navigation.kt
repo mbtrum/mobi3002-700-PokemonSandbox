@@ -21,10 +21,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.pokemonsandbox.MainViewModel
 import com.example.pokemonsandbox.ui.screens.FavoritesScreen
 import com.example.pokemonsandbox.ui.screens.SearchScreen
 
@@ -34,6 +36,8 @@ fun Navigation() {
 
     val navController = rememberNavController()
     var selectedIndex by remember { mutableIntStateOf(0) } // default set to 0
+
+    val viewModel: MainViewModel = viewModel()
 
     Scaffold(
         topBar = {
@@ -96,17 +100,16 @@ fun Navigation() {
             }
         }
     ) { innerPadding ->
-
         NavHost(
             navController = navController,
             startDestination = "search",
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(route = "search") {
-                SearchScreen()
+                SearchScreen(viewModel)
             }
             composable(route = "favorites") {
-                FavoritesScreen()
+                FavoritesScreen(viewModel)
             }
         }
     }
